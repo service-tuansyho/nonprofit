@@ -1,8 +1,9 @@
 ---
 # Banner
 banner:
-  title: "The Ultimate Starter Template You Need To Start Your Next Project"
-  content: "Nextplate is a free starter template built with Next and TailwindCSS, providing everything you need to jumpstart your Next project and save valuable time."
+  title: "Knowledge Around Us"
+  meta_title: "Knowledge Around Us"
+  content: "A welcoming place to explore useful ideas, everyday discoveries, and the stories that help us understand the world around us."
   image: "/images/banner.png"
   button:
     enable: true

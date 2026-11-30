@@ -13,3 +13,7 @@
 .btn-outline-primary {
   @apply border-dark text-text-dark hover:bg-dark dark:hover:text-text-dark bg-transparent hover:text-white dark:border-darkmode-primary dark:text-white dark:hover:bg-darkmode-primary;
 }
+
+.btn-light {
+  @apply border-white bg-white text-text-dark hover:border-light hover:bg-light;
+}
