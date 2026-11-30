@@ -4,7 +4,10 @@ import Link from "next/link";
 const NotFound = async () => {
   return (
     <>
-      <SeoMeta title={"Page Not Found"} />
+      <SeoMeta
+        title="Page Not Found | Knowledge Around Us"
+        description="We couldn't find the page you're looking for. Explore articles about history, culture, science, and health at Knowledge Around Us."
+      />
       <section className="section-sm text-center">
         <div className="container">
           <div className="row justify-center">
@@ -12,15 +15,16 @@ const NotFound = async () => {
               <span className="text-[8rem] block font-bold text-text-dark dark:text-darkmode-text-dark">
                 404
               </span>
-              <h1 className="h2 mb-4">Page not found</h1>
+              <h1 className="h2 mb-4">We couldn&apos;t find that page</h1>
               <div className="content">
                 <p>
-                  The page you are looking for might have been removed, had its
-                  name changed, or is temporarily unavailable.
+                  It may have moved or no longer exist. Browse our articles to
+                  discover stories across history, culture, science, and
+                  health.
                 </p>
               </div>
-              <Link href="/" className="btn btn-primary mt-8">
-                Back to home
+              <Link href="/categories" className="btn btn-primary mt-8">
+                Browse topics
               </Link>
             </div>
           </div>

@@ -1,7 +1,7 @@
 ---
-title: "Privacy"
-meta_title: ""
-description: "this is meta description"
+title: "Privacy Policy"
+meta_title: "Privacy Policy | Knowledge Around Us"
+description: "Privacy information for readers of Knowledge Around Us."
 image: ""
 draft: false
 ---

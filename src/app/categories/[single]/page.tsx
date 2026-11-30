@@ -31,11 +31,15 @@ const CategorySingle = async (props: { params: Promise<{ single: string }> }) =>
   const posts: Post[] = getSinglePage(blog_folder);
   const filterByCategories = taxonomyFilter(posts, "categories", params.single);
   const sortedPosts = sortByDate(filterByCategories);
+  const categoryName = humanize(params.single);
 
   return (
     <>
-      <SeoMeta title={humanize(params.single)} />
-      <PageHeader title={humanize(params.single)} />
+      <SeoMeta
+        title={`${categoryName} | Knowledge Around Us`}
+        description={`Explore ${categoryName.toLowerCase()} articles and stories from Knowledge Around Us.`}
+      />
+      <PageHeader title={categoryName} />
       <div className="section-sm pb-0">
         <div className="container">
           <div className="row">

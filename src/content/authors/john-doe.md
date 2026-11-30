@@ -2,7 +2,7 @@
 title: John Doe
 email: johndoe@email.com
 image: "/images/avatar.png"
-description: this is meta description
+description: "Browse John Doe's articles on history, culture, science, and health at Knowledge Around Us."
 social:
   - name: github
     icon: FaGithub

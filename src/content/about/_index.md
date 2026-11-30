@@ -1,8 +1,8 @@
 ---
 title: "About Knowledge Around Us"
-meta_title: "About"
-description: "Get to know Knowledge Around Us, a place for curious readers to explore useful ideas and stories about the world around us."
-image: "/images/image-placeholder.png"
+meta_title: "About Knowledge Around Us"
+description: "Learn about Knowledge Around Us, a site sharing accessible stories and articles about history, culture, science, and health."
+image: "https://res.cloudinary.com/dvpl8cyyr/image/upload/v1796036961/Gemini_Generated_Image_ijdv0oijdv0oijdv_tukglt.png"
 draft: false
 ---
 

@@ -46,16 +46,26 @@ const Posts = async (props: { params: Promise<{ page: number }> }) => {
   const indexOfLastPost = currentPage * pagination;
   const indexOfFirstPost = indexOfLastPost - pagination;
   const currentPosts = sortedPosts.slice(indexOfFirstPost, indexOfLastPost);
+  const pageTitle =
+    currentPage > 1 ? `${title} - Page ${currentPage}` : title;
+  const pageMetaTitle =
+    currentPage > 1
+      ? `Page ${currentPage} | ${meta_title || title}`
+      : meta_title || `${title} | Knowledge Around Us`;
+  const pageDescription =
+    currentPage > 1
+      ? `Page ${currentPage} of articles exploring history, culture, science, and health at Knowledge Around Us.`
+      : description;
 
   return (
     <>
       <SeoMeta
-        title={title}
-        meta_title={meta_title}
-        description={description}
+        title={pageTitle}
+        meta_title={pageMetaTitle}
+        description={pageDescription}
         image={image}
       />
-      <PageHeader title={postIndex.frontmatter.title} />
+      <PageHeader title={pageTitle} />
       <section className="section">
         <div className="container">
           <div className="row gx-5">

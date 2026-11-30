@@ -2,7 +2,7 @@
 title: Sam Wilson
 email: samwilson@email.com
 image: "/images/avatar.png"
-description: this is meta description
+description: "Meet Sam Wilson, one of the writers featured at Knowledge Around Us."
 social:
   - name: github
     icon: FaGithub

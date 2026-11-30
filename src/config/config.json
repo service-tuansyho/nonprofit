@@ -35,7 +35,7 @@
   },
 
   "navigation_button": {
-    "enable": true,
+    "enable": false,
     "label": "About",
     "link": "/about"
   },
@@ -54,7 +54,7 @@
   "metadata": {
     "meta_author": "Themefisher",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Next Boilerplate"
+    "meta_description": "Knowledge Around Us shares approachable articles about history, culture, science, and health, exploring the stories behind everyday life."
   },
 
   "llms": {

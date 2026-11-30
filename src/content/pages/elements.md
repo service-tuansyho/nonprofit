@@ -1,7 +1,7 @@
 ---
-title: "Elements"
-meta_title: ""
-description: "this is meta description"
+title: "Content Elements"
+meta_title: "Content Elements | Knowledge Around Us"
+description: "A reference to the headings, lists, images, tables, and other content formats used on Knowledge Around Us."
 image: ""
 draft: false
 ---

@@ -3,7 +3,7 @@
 banner:
   title: "Knowledge Around Us"
   meta_title: "Knowledge Around Us"
-  content: "A welcoming place to explore useful ideas, everyday discoveries, and the stories that help us understand the world around us."
+  content: "Discover the stories behind everyday life—from ancient history and culture to the science and health questions that affect us today."
   image: "/images/banner.png"
   button:
     enable: true

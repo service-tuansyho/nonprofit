@@ -12,43 +12,49 @@ import {
 import SeoMeta from "@/partials/SeoMeta";
 import { Post } from "@/types";
 import Link from "next/link";
-import {
-  FaArrowRight,
-  FaBookOpen,
-  FaFlask,
-  FaRegClock,
-  FaGlobe,
-  FaHeart,
-} from "react-icons/fa";
+import { FaArrowRight, FaBookOpen, FaRegClock } from "react-icons/fa";
 
 const Home = () => {
   const homepage = getListPage("homepage/_index.md");
   const { frontmatter } = homepage;
   const posts: Post[] = sortByDate(getSinglePage(config.settings.blog_folder));
   const latestPosts = posts.slice(0, 3);
+  const fallbackImage = "/images/image-placeholder.png";
+  const heroPost = latestPosts.find((post) => post.frontmatter.image);
+  const heroImage = heroPost?.frontmatter.image || fallbackImage;
 
   const topics = [
     {
       name: "History",
       description: "Discover how people lived and how the past shaped us",
-      icon: FaRegClock,
     },
     {
       name: "Culture",
       description: "Explore the traditions, creativity, and stories we share",
-      icon: FaGlobe,
     },
     {
       name: "Science",
       description: "Understand the ideas and discoveries behind everyday life",
-      icon: FaFlask,
     },
     {
       name: "Health",
       description: "Learn about wellbeing, habits, and how our bodies work",
-      icon: FaHeart,
     },
-  ];
+  ].map((topic) => {
+    const post = posts.find(
+      (item) =>
+        item.frontmatter.image &&
+        item.frontmatter.categories?.some(
+          (category) => slugify(category) === slugify(topic.name),
+        ),
+    );
+
+    return {
+      ...topic,
+      image: post?.frontmatter.image || fallbackImage,
+      imageAlt: post?.frontmatter.title || topic.name,
+    };
+  });
 
   return (
     <>
@@ -94,11 +100,12 @@ const Home = () => {
               <div className="relative ml-auto max-w-md rotate-2 rounded-[2rem] border border-border bg-light p-5 shadow-[0_24px_80px_rgba(0,0,0,0.10)] dark:border-darkmode-border dark:bg-darkmode-light">
                 <div className="overflow-hidden rounded-[1.35rem] bg-body dark:bg-darkmode-body">
                   <ImageFallback
-                    src="/images/image-placeholder.png"
+                    src={heroImage}
+                    fallback={fallbackImage}
                     width={520}
                     height={360}
                     className="h-72 w-full object-cover"
-                    alt="Knowledge around us"
+                    alt={heroPost?.frontmatter.title || "Knowledge around us"}
                     priority
                   />
                 </div>
@@ -135,15 +142,21 @@ const Home = () => {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {topics.map((topic) => {
-              const Icon = topic.icon;
               return (
                 <Link
                   key={topic.name}
                   href={`/categories/${slugify(topic.name)}`}
                   className="group rounded-2xl border border-border p-6 transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg dark:border-darkmode-border dark:hover:border-darkmode-primary"
                 >
-                  <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-full bg-light text-xl text-primary dark:bg-darkmode-light dark:text-darkmode-primary">
-                    <Icon />
+                  <div className="mb-5 overflow-hidden rounded-xl bg-light dark:bg-darkmode-light">
+                    <ImageFallback
+                      src={topic.image}
+                      fallback={fallbackImage}
+                      width={600}
+                      height={360}
+                      className="h-36 w-full object-cover transition duration-500 group-hover:scale-105"
+                      alt={topic.imageAlt}
+                    />
                   </div>
                   <h3 className="mb-2 text-xl">{topic.name}</h3>
                   <p className="mb-5 text-sm text-text dark:text-darkmode-text">
@@ -241,13 +254,14 @@ const Home = () => {
         <div className="container">
           <div className="rounded-[2rem] bg-primary px-6 py-12 text-center text-white dark:bg-darkmode-primary dark:text-text-dark md:px-12 md:py-16">
             <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] opacity-70">
-              Keep wondering
+              Explore more
             </p>
             <h2 className="mx-auto mb-5 max-w-2xl text-white dark:text-text-dark">
-              One useful idea can change the way you see the world.
+              Curious about the world? Explore stories across history, culture,
+              science, and health.
             </h2>
-            <Link className="btn btn-light" href="/blog">
-              Start reading
+            <Link className="btn btn-light" href="/categories">
+              Browse all topics
               <FaArrowRight className="ml-2 inline-block" />
             </Link>
           </div>

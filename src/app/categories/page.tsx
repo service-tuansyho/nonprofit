@@ -12,8 +12,11 @@ const Categories = () => {
 
   return (
     <>
-      <SeoMeta title={"Categories"} />
-      <PageHeader title={"Categories"} />
+      <SeoMeta
+        title="Explore Topics | Knowledge Around Us"
+        description="Browse Knowledge Around Us articles by topic, including history, culture, science, and health."
+      />
+      <PageHeader title="Explore Topics" />
       <section className="section">
         <div className="container text-center">
           <ul>

@@ -38,7 +38,7 @@ const AuthorSingle = async (props: { params: Promise<{ single: string }> }) => {
     <>
       <SeoMeta
         title={title}
-        meta_title={meta_title}
+        meta_title={meta_title || `${title} | Knowledge Around Us`}
         description={description}
         image={image}
       />
