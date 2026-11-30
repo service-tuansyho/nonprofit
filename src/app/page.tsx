@@ -16,10 +16,9 @@ import {
   FaArrowRight,
   FaBookOpen,
   FaFlask,
-  FaLightbulb,
   FaRegClock,
-  FaLaptopCode,
   FaGlobe,
+  FaHeart,
 } from "react-icons/fa";
 
 const Home = () => {
@@ -30,24 +29,24 @@ const Home = () => {
 
   const topics = [
     {
-      name: "Technology",
-      description: "Digital ideas shaping modern life",
-      icon: FaLaptopCode,
+      name: "History",
+      description: "Discover how people lived and how the past shaped us",
+      icon: FaRegClock,
     },
     {
-      name: "Application",
-      description: "Practical ways to turn ideas into action",
-      icon: FaFlask,
-    },
-    {
-      name: "Data",
-      description: "Patterns and information around us",
+      name: "Culture",
+      description: "Explore the traditions, creativity, and stories we share",
       icon: FaGlobe,
     },
     {
-      name: "Software",
-      description: "Tools and systems behind our screens",
-      icon: FaLightbulb,
+      name: "Science",
+      description: "Understand the ideas and discoveries behind everyday life",
+      icon: FaFlask,
+    },
+    {
+      name: "Health",
+      description: "Learn about wellbeing, habits, and how our bodies work",
+      icon: FaHeart,
     },
   ];
 
