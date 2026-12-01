@@ -7,6 +7,7 @@ const NotFound = async () => {
       <SeoMeta
         title="Page Not Found | Knowledge Around Us"
         description="We couldn't find the page you're looking for. Explore articles about history, culture, science, and health at Knowledge Around Us."
+        noindex
       />
       <section className="section-sm text-center">
         <div className="container">
@@ -19,8 +20,7 @@ const NotFound = async () => {
               <div className="content">
                 <p>
                   It may have moved or no longer exist. Browse our articles to
-                  discover stories across history, culture, science, and
-                  health.
+                  discover stories across history, culture, science, and health.
                 </p>
               </div>
               <Link href="/categories" className="btn btn-primary mt-8">

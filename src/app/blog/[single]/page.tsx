@@ -54,6 +54,8 @@ const PostSingle = async (props: { params: Promise<{ single: string }> }) => {
         meta_title={meta_title}
         description={description}
         image={image}
+        type="article"
+        publishedTime={date}
       />
       <section className="section pt-7">
         <div className="container">

@@ -11,6 +11,8 @@ const SeoMeta = ({
   description,
   canonical,
   noindex,
+  type = "website",
+  publishedTime,
 }: {
   title?: string;
   meta_title?: string;
@@ -18,77 +20,69 @@ const SeoMeta = ({
   description?: string;
   canonical?: string;
   noindex?: boolean;
+  type?: "website" | "article";
+  publishedTime?: string;
 }) => {
   const { meta_image, meta_author, meta_description } = config.metadata;
   const { base_url } = config.site;
   const pathname = usePathname();
+  const pageTitle = plainify(
+    meta_title ? meta_title : title ? title : config.site.title,
+  );
+  const pageDescription = plainify(
+    description ? description : meta_description,
+  );
+  const siteBaseUrl = `${base_url.replace(/\/+$/, "")}/`;
+  const canonicalUrl = noindex
+    ? undefined
+    : new URL(canonical || pathname, siteBaseUrl).toString();
+  const imageUrl = new URL(image || meta_image, siteBaseUrl).toString();
 
   return (
     <>
       {/* title */}
-      <title>
-        {plainify(meta_title ? meta_title : title ? title : config.site.title)}
-      </title>
+      <title>{pageTitle}</title>
 
       {/* canonical url */}
-      {canonical && <link rel="canonical" href={canonical} itemProp="url" />}
+      {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
-      {/* noindex robots */}
-      {noindex && <meta name="robots" content="noindex,nofollow" />}
+      {/* robots */}
+      <meta
+        name="robots"
+        content={
+          noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large"
+        }
+      />
 
       {/* meta-description */}
-      <meta
-        name="description"
-        content={plainify(description ? description : meta_description)}
-      />
+      <meta name="description" content={pageDescription} />
 
       {/* author from config.json */}
       <meta name="author" content={meta_author} />
 
       {/* og-title */}
-      <meta
-        property="og:title"
-        content={plainify(
-          meta_title ? meta_title : title ? title : config.site.title,
-        )}
-      />
+      <meta property="og:title" content={pageTitle} />
 
       {/* og-description */}
-      <meta
-        property="og:description"
-        content={plainify(description ? description : meta_description)}
-      />
-      <meta property="og:type" content="website" />
-      <meta
-        property="og:url"
-        content={`${base_url}/${pathname.replace("/", "")}`}
-      />
+      <meta property="og:description" content={pageDescription} />
+      <meta property="og:site_name" content={config.site.title} />
+      <meta property="og:type" content={type} />
+      {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+      {type === "article" && publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )}
 
       {/* twitter-title */}
-      <meta
-        name="twitter:title"
-        content={plainify(
-          meta_title ? meta_title : title ? title : config.site.title,
-        )}
-      />
+      <meta name="twitter:title" content={pageTitle} />
 
       {/* twitter-description */}
-      <meta
-        name="twitter:description"
-        content={plainify(description ? description : meta_description)}
-      />
+      <meta name="twitter:description" content={pageDescription} />
 
       {/* og-image */}
-      <meta
-        property="og:image"
-        content={`${base_url}${image ? image : meta_image}`}
-      />
+      <meta property="og:image" content={imageUrl} />
 
       {/* twitter-image */}
-      <meta
-        name="twitter:image"
-        content={`${base_url}${image ? image : meta_image}`}
-      />
+      <meta name="twitter:image" content={imageUrl} />
       <meta name="twitter:card" content="summary_large_image" />
     </>
   );

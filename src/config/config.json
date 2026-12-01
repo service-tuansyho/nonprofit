@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Knowledge Around Us",
-    "base_url": "https://nextplate.netlify.app",
+    "base_url": "https://carnobon.com",
     "base_path": "/",
     "trailing_slash": false,
     "favicon": "/images/logo.png",
@@ -52,8 +52,8 @@
   },
 
   "metadata": {
-    "meta_author": "Themefisher",
-    "meta_image": "/images/og-image.png",
+    "meta_author": "Knowledge Around Us",
+    "meta_image": "/images/logo.png",
     "meta_description": "Knowledge Around Us shares approachable articles about history, culture, science, and health, exploring the stories behind everyday life."
   },
 
