@@ -1,7 +1,9 @@
 import config from "@/config/config.json";
 import ImageFallback from "@/helpers/ImageFallback";
 import { getListPage, getSinglePage } from "@/lib/contentParser";
+import { getTaxonomy } from "@/lib/taxonomyParser";
 import dateFormat from "@/lib/utils/dateFormat";
+import getUniqueCategoryFeaturedPosts from "@/lib/utils/categoryFeaturedPosts";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 import {
   humanize,
@@ -19,6 +21,10 @@ const Home = () => {
   const { frontmatter } = homepage;
   const posts: Post[] = sortByDate(getSinglePage(config.settings.blog_folder));
   const latestPosts = posts.slice(0, 3);
+  const categoryFeaturedPosts = getUniqueCategoryFeaturedPosts(
+    posts,
+    getTaxonomy(config.settings.blog_folder, "categories"),
+  );
   const fallbackImage = "/images/image-placeholder.png";
   const heroPost = latestPosts.find((post) => post.frontmatter.image);
   const heroImage = heroPost?.frontmatter.image || fallbackImage;
@@ -41,13 +47,7 @@ const Home = () => {
       description: "Learn about wellbeing, habits, and how our bodies work",
     },
   ].map((topic) => {
-    const post = posts.find(
-      (item) =>
-        item.frontmatter.image &&
-        item.frontmatter.categories?.some(
-          (category) => slugify(category) === slugify(topic.name),
-        ),
-    );
+    const post = categoryFeaturedPosts.get(slugify(topic.name));
 
     return {
       ...topic,
